@@ -1,65 +1,81 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 
-export default function Home() {
+/**
+ * SEO METADATA
+ * This helps search engines understand the page content.
+ */
+export const metadata: Metadata = {
+  title: "Symfor Assignment – Clean CMS Content with Next.js",
+  description:
+    "SEO optimized Next.js page that cleans unstructured CMS HTML content and improves performance.",
+};
+
+/**
+ * Simulated CMS content (dirty / unclean HTML)
+ * This represents real-world CMS data.
+ */
+const rawCMSContent = `
+  <div style="color:red;">
+    <h1>Welcome to <span style="font-size:40px;">Symfor</span></h1>
+    <p>&nbsp;</p>
+    <p>This is <strong>unclean</strong> CMS content.</p>
+    <script>alert("bad script")</script>
+    <style>h1 { color: blue }</style>
+    <p>Extra &nbsp; spaces &nbsp; &nbsp;</p>
+  </div>
+`;
+
+/**
+ * Function to clean CMS HTML content
+ * - Removes script and style tags
+ * - Removes inline styles
+ * - Cleans extra spaces
+ */
+function cleanHTML(html: string): string {
+  return html
+    .replace(/<script[^>]*>.*?<\/script>/gi, "")
+    .replace(/<style[^>]*>.*?<\/style>/gi, "")
+    .replace(/style="[^"]*"/gi, "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export default function HomePage() {
+  const cleanedContent = cleanHTML(rawCMSContent);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main style={{ padding: "40px", fontFamily: "Arial, sans-serif" }}>
+      <h1>Symfor – Full Stack Assignment</h1>
+
+      <p>
+        This page demonstrates handling of unclean CMS content, SEO optimization,
+        and performance best practices using Next.js.
+      </p>
+
+      <section style={{ marginTop: "30px" }}>
+        <h2>Cleaned CMS Content</h2>
+
+        <div
+          style={{
+            marginTop: "15px",
+            padding: "20px",
+            border: "1px solid #ddd",
+            borderRadius: "8px",
+          }}
+          dangerouslySetInnerHTML={{ __html: cleanedContent }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section style={{ marginTop: "40px" }}>
+        <h2>Performance & SEO Highlights</h2>
+        <ul>
+          <li>Server-side rendering with Next.js App Router</li>
+          <li>SEO-friendly metadata configuration</li>
+          <li>Removal of unsafe scripts and inline styles</li>
+          <li>Clean and lightweight HTML output</li>
+        </ul>
+      </section>
+    </main>
   );
 }
